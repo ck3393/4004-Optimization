@@ -13,7 +13,7 @@ cd HA_Gurobi_No787_Phi120/HA_Gurobi_No787
 python -m pip install "pandas>=2.2,<3" "openpyxl>=3.1,<4"
 ```
 
-Reading Excel files does not require a Gurobi license. To run the optimization model, follow the README in the project subdirectory to install all dependencies and configure a valid Gurobi license.
+To run the optimization model, follow the README in the project subdirectory to install all dependencies and configure a valid Gurobi license.
 
 ### 2. Read the Original Excel Files with pandas
 
