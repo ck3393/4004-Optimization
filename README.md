@@ -2,20 +2,28 @@
 
 Hawaiian Airlines flight and aircraft assignment optimization project. Source code, input data, and existing results are located in `HA_Gurobi_No787_Phi120/HA_Gurobi_No787/`.
 
-## How to Read the Data
+## Quick Start
 
-### 1. Open the Project Folder and Install the Required Packages
+Open the `HA_Gurobi_No787_Phi120/HA_Gurobi_No787` folder in VS Code, then open **Terminal → New Terminal**. Use Python 3.12 and run:
 
-Run these commands from the repository root using Python 3.12:
+```bash
+python -m pip install -r requirements.txt
+python run_model.py
+```
+
+The program reads the Excel files in `data/` and saves each run to a new `results/<UTC timestamp>/` folder. Open `gurobi_results.xlsx` in that folder to view the results. Running the optimization requires a valid Gurobi license.
+
+If your terminal starts at the repository root, enter the project folder first:
 
 ```bash
 cd HA_Gurobi_No787_Phi120/HA_Gurobi_No787
-python -m pip install "pandas>=2.2,<3" "openpyxl>=3.1,<4"
 ```
 
-To run the optimization model, follow the README in the project subdirectory to install all dependencies and configure a valid Gurobi license.
+For later runs, open the same folder and run `python run_model.py` again.
 
-### 2. Read the Original Excel Files with pandas
+## How to Read the Data
+
+### 1. Read the Original Excel Files with pandas
 
 Run the following Python code from the project folder above. Relative paths are resolved from the current working directory.
 
@@ -38,9 +46,9 @@ for name, frame in {"on_time": on_time, "t100": t100, "costs": costs}.items():
     print(frame.head())
 ```
 
-### 3. Prepare the Model Input Data
+### 2. Prepare the Model Input Data
 
-Stay in the same project folder. This step also requires NumPy, which you can install with `python -m pip install "numpy>=1.26,<3"`:
+From the same project folder, run:
 
 ```bash
 python prepare_data.py --on-time data/on_time.xlsx --t100 data/t100.xlsx --costs data/costs.xlsx --output prepared
