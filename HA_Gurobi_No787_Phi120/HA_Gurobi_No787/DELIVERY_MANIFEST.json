@@ -1,0 +1,56 @@
+{
+  "package": "HA_Phi120_LF80_Only_Fix",
+  "variant": "REPLACEMENT_FILES_FOR_EXISTING_PROJECT",
+  "default_demand_rule": {
+    "load_factor_threshold": 0.8,
+    "comparison": ">",
+    "multiplier_above": 1.2,
+    "multiplier_below_or_equal": 1.0
+  },
+  "primary_configuration_file": "primary_assumptions.json",
+  "python_entry_point": "run_model.py",
+  "source_workbooks_replaced": false,
+  "python_environment_replaced": false,
+  "new_solver_workflow_added": false,
+  "existing_result_files_recalculated": false,
+  "required_next_step": "Run the existing run_model.py again; use its new output folder for the LF80 scenario.",
+  "historical_manifest_superseded": true,
+  "historical_uniform_phi120_results_are_current_primary": false,
+  "basis": "Previously uploaded individual program files; the latest >32MiB ZIP could not be read.",
+  "replacement_files": [
+    "ASSUMPTIONS.md",
+    "LOAD_FACTOR_UPDATE.md",
+    "PHI120_RESULTS.md",
+    "README.md",
+    "gurobi_model.py",
+    "parameters_example.json",
+    "primary_assumptions.json",
+    "run_load_factor_comparison.py",
+    "run_model.py",
+    "test_demand_controls.py",
+    "test_load_factor_rule.py",
+    "test_scenario_reporting.py"
+  ],
+  "compatibility_verification": {
+    "prior_individual_uploads_and_published_phi120_code_identical_after_patch": true,
+    "python_files_compared": 13,
+    "tests_passed": 56,
+    "native_gurobi_default_solve": "OPTIMAL_WITHIN_CONFIGURED_TOLERANCE",
+    "all_operational_checks_passed": true,
+    "latest_large_uploaded_zip_inspected": false
+  },
+  "replacement_sha256": {
+    "PHI120_RESULTS.md": "df00bbf28c236e88294a0fa0d5c92cec9ff572274fb28b1675709282f815a543",
+    "ASSUMPTIONS.md": "c6ab11ea572e6ed6b00aa120a8918799bf09c9b043af188f0bba986a18d7a4f4",
+    "test_load_factor_rule.py": "7b63dc1a216b490fe24801f6ab5533d1e72ac4b793ec1bcd3cd1d1818e743734",
+    "test_demand_controls.py": "f1f335ffd1bc97c8a9a20d2bdfc730711a4a98d82adf87b446e9dd67e99f3a1f",
+    "run_model.py": "fe803531d248c7c7d85ad8d5a88cc2b3fa61fd53e01ae477243299286310643f",
+    "primary_assumptions.json": "2b02f5b536ae614f98ed625317f98e36566764b52402ef645175420daf240d34",
+    "LOAD_FACTOR_UPDATE.md": "d578193484fe52b806a6c9fd55e2668b24368409c834b68e3643aebb458ba304",
+    "parameters_example.json": "3a7e19ad615f10104346cc100c5f51a06483335942bfbec9b0d812bc8c931ac4",
+    "test_scenario_reporting.py": "571455774bbe473ba640d8e0dc9ff91ebd72113d9f4c9192ad75fc7dc1951c05",
+    "run_load_factor_comparison.py": "db69e1ad1b54a29c0c15780c9e4e6650e8bea5a3d2dc0b0057da5fd2c857c8b9",
+    "gurobi_model.py": "5afb30f155290e364f571001f24197f617135256ffcb13e241094c29b775acdf",
+    "README.md": "08e7b63e3eb10b2397b23c70add55c134a6938952d72e44b03e873cd91a0fd99"
+  }
+}
