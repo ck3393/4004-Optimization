@@ -1,0 +1,52 @@
+{
+  "total_demand_pax": 28781.187019236946,
+  "spilled_pax": 820.3597309070067,
+  "spill_share_of_demand": 0.028503332067530418,
+  "flights_by_type": {
+    "A330": 36,
+    "A321neo": 36,
+    "717": 132
+  },
+  "inter_island_flights": 142,
+  "inter_island_on_717": 132,
+  "mainland_share_of_spill_cost": 0.9976029145347532,
+  "mainland_share_of_spilled_pax": 0.9894109030958108,
+  "top_spill_routes": [
+    {
+      "route": "LAS-HNL",
+      "spill_cost_usd": 21068.704782624336,
+      "demand_per_flight": 309.13548387096773
+    },
+    {
+      "route": "HNL-LAX",
+      "spill_cost_usd": 19366.88231859774,
+      "demand_per_flight": 311.48235294117643
+    },
+    {
+      "route": "HNL-LAS",
+      "spill_cost_usd": 17594.696822398637,
+      "demand_per_flight": 306.8478260869565
+    },
+    {
+      "route": "LAX-HNL",
+      "spill_cost_usd": 16221.560891088813,
+      "demand_per_flight": 303.1009900990099
+    },
+    {
+      "route": "SFO-HNL",
+      "spill_cost_usd": 5899.619735602332,
+      "demand_per_flight": 307.3548387096774
+    },
+    {
+      "route": "SAN-HNL",
+      "spill_cost_usd": 5884.010145990427,
+      "demand_per_flight": 305.61290322580646
+    }
+  ],
+  "aircraft_used": {
+    "717": "16 of 16",
+    "A330": "16 of 16",
+    "A321neo": "17 of 17"
+  },
+  "a321neo_vs_a330_hourly_cost_gap": 0.41217015646279376
+}

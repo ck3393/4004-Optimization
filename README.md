@@ -23,6 +23,9 @@ For later runs, open the same folder and run `python run_model.py` again.
 
 ## Milestone 5 analyses
 
+Open [the review dashboard](review/index.html) for the rerun results and
+[the filled report](review/Milestone-5-Review.pdf).
+
 From the project folder above, use Bash with the project Python environment
 active. Install Matplotlib and generate a solved baseline.
 

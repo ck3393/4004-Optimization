@@ -1,0 +1,26 @@
+{
+  "system": {
+    "flights": 204,
+    "seat_miles": 40488828.0,
+    "passenger_miles": 34581815.188183986,
+    "operating_cost_usd": 3201237.6755854716,
+    "load_factor": 0.8541075871147464,
+    "cost_per_seat_mile_cents": 7.9064715718258665
+  },
+  "mainland": {
+    "flights": 62,
+    "seat_miles": 37730428.0,
+    "passenger_miles": 32656256.002366908,
+    "operating_cost_usd": 2568957.2127115303,
+    "load_factor": 0.865515122234153,
+    "cost_per_seat_mile_cents": 6.808714740027678
+  },
+  "inter_island": {
+    "flights": 142,
+    "seat_miles": 2758400.0,
+    "passenger_miles": 1925559.185817066,
+    "operating_cost_usd": 632280.4628739405,
+    "load_factor": 0.6980710505427299,
+    "cost_per_seat_mile_cents": 22.92200053922348
+  }
+}

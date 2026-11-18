@@ -1,0 +1,19 @@
+{
+  "naive_total_usd": 3154189.526209947,
+  "naive_opex_usd": 2840763.258170618,
+  "naive_spill_usd": 313426.26803932915,
+  "network_total_usd": 3361858.286250919,
+  "naive_vs_network_pct": -0.06177201486757498,
+  "flights_by_type": {
+    "A321neo": 137,
+    "A330": 19,
+    "717": 48
+  },
+  "balanced": false,
+  "imbalance_end_minus_start": {
+    "HNL/A330": -1,
+    "HNL/A321neo": 1,
+    "SAN/A330": 1,
+    "SAN/A321neo": -1
+  }
+}

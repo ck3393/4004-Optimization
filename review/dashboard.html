@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestone 5 | Hawaiian Airlines Fleet Assignment</title>
+<style>
+:root{color-scheme:light;--ink:#12283a;--muted:#506271;--line:#d7e0e4;--paper:#f8fafb;--navy:#122d3f;--teal:#00685e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{background:var(--navy);color:white;padding:34px 0 45px}
+header nav{display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap}
+header nav a{color:white;text-underline-offset:4px}
+.course{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#c3dadf}
+h1,h2,p{margin:0} h1{font-size:clamp(2.3rem,6vw,4.5rem);line-height:1.02;letter-spacing:-.055em;max-width:880px;margin:38px 0 14px}
+header p{max-width:650px;color:#d2e1e6}
+main{padding:29px 0 52px}
+section{margin-top:40px} h2{font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.035em;line-height:1.12;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:16px}
+.metrics,.findings,.charts{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.metric,.finding,figure,.table-wrap{background:white;border:1px solid var(--line);border-radius:12px;padding:18px}
+.metric span,.finding span{display:block;font-size:.88rem;color:var(--muted)}
+.metric strong,.finding strong{display:block;font-size:clamp(1.35rem,3.2vw,2.1rem);letter-spacing:-.04em;line-height:1.15;margin:6px 0}
+.findings{margin:14px 0 18px} .finding strong{color:var(--teal)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;font-size:.87rem;cursor:pointer;padding:5px 12px;border:1px solid #a9bbc4;border-radius:18px;background:white;color:var(--ink)}
+button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+a:focus-visible,button:focus-visible{outline:3px solid #d17e28;outline-offset:3px}
+.table-wrap{padding:0;overflow:auto} table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #e5ecef;font-size:.9rem}
+td:nth-child(n+3),thead th:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+thead{background:#ecf2f5} tbody th{font-weight:550} tbody tr:last-child>*{border-bottom:0}
+.status{font-size:.77rem;font-weight:700}.ok{color:var(--teal)} .other{color:#954622}
+.charts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+figure{margin:0} figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}
+footer{padding:18px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer a,main a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:710px){.metrics,.findings,.charts{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}}
+@media print{header{background:white;color:var(--ink);padding:12px 0}.course,header p,header nav a{color:var(--ink)}.tabs{display:none} .charts,.metrics{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav aria-label="Review files"><span class="course">IEOR 4004 · Milestone 5</span><a href="Milestone-5-Review.pdf">Open report PDF</a></nav>
+<h1>Hawaiian Airlines fleet assignment</h1>
+<p>Results and sensitivity analysis for 204 domestic flights on October 16, 2024. Daily totals include operating costs and the estimated cost of demand that exceeds assigned seats.</p>
+</div>
+</header>
+<main class="wrap">
+<div class="metrics" aria-label="Key results">
+<div class="metric"><span>Deterministic daily cost</span><strong>@@baseline@@</strong><span>204 flights across 18 airports</span></div>
+<div class="metric"><span>Matched observed aircraft types</span><strong>@@matched@@</strong><span>Two flights used a type outside the model</span></div>
+<div class="metric"><span>Mean daily cost under uncertainty</span><strong>@@mean@@</strong><span>@@above@@ above the deterministic plan</span></div>
+</div>
+<section aria-labelledby="scenario-title">
+<h2 id="scenario-title">What changes the decision?</h2>
+<p class="sub">@@count@@ what-if scenarios, including @@valid@@ optimal solutions and @@infeasible@@ infeasibility proofs. All costs are in USD per day.</p>
+<div class="findings">
+<div class="finding"><span>One extra A321neo</span><strong>@@extra_321@@ saved</strong><span>Before the cost of adding an aircraft</span></div>
+<div class="finding"><span>Replace two 717s with A321neos</span><strong>@@renewal@@ saved</strong><span>Before acquisition or transition costs</span></div>
+<div class="finding"><span>Turnarounds extended by 15 min</span><strong>+4 per type</strong><span>First feasible equal-per-type increase</span></div>
+</div>
+<div class="tabs" aria-label="Filter scenarios"><button type="button" data-filter="all" aria-pressed="true">All scenarios</button>@@tabs@@</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Scenario</th><th scope="col">Solver result</th><th scope="col">Daily cost</th><th scope="col">Δ vs. baseline</th><th scope="col">Flights changed</th></tr></thead>
+<tbody>@@rows@@</tbody>
+</table>
+</div>
+<p class="sub" style="margin-top:10px">Equal-cost assignments can produce small differences in the number of flights changed. <a href="data/whatif_results.csv">Download scenario data</a></p>
+</section>
+<section aria-labelledby="mc-title">
+<h2 id="mc-title">Demand uncertainty</h2>
+<p class="sub">500 simulated days with a 20% route-level coefficient of variation and seed 4004. With the baseline assignment, the middle 90% of daily costs fall between @@low@@ and @@high@@.</p>
+<div class="metrics">
+<div class="metric"><span>Mean savings from re-optimizing</span><strong>@@saving@@</strong><span>@@saving_pct@@ of fixed-plan cost</span></div>
+<div class="metric"><span>Typical assignment changes</span><strong>@@changed@@ flights</strong><span>Median versus the saved baseline assignment</span></div>
+</div>
+<div class="charts">
+<figure><img src="@@cost_image@@" width="1200" height="800" alt="The fixed and re-optimized cost distributions largely overlap, with most days above the deterministic baseline."><figcaption>Daily cost across simulated demand days.</figcaption></figure>
+<figure><img src="@@spill_image@@" width="1200" height="800" alt="Distribution of daily passenger demand exceeding assigned seats under the fixed plan."><figcaption>Passengers above assigned capacity under the fixed plan.</figcaption></figure>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><a href="Milestone-5-Review.pdf">Report PDF</a> · <a href="data/mc_scenarios.csv">Monte Carlo data</a> · <a href="data/mc_summary.json">Monte Carlo summary</a></div></footer>
+<script>
+const filters = document.querySelectorAll("[data-filter]");
+const rows = document.querySelectorAll("[data-section]");
+for (const button of filters) {
+  button.addEventListener("click", () => {
+    for (const filter of filters) filter.setAttribute("aria-pressed", String(filter === button));
+    for (const row of rows) row.hidden = button.dataset.filter !== "all" && row.dataset.section !== button.dataset.filter;
+  });
+}
+</script>
+</body>
+</html>
