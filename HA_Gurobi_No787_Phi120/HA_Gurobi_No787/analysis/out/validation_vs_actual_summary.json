@@ -1,0 +1,28 @@
+{
+  "flights_compared": 202,
+  "flights_skipped": 2,
+  "skipped_flights": [
+    {
+      "flight_id": "20241016_HA2_HNL_LAX",
+      "tail": "N781HA",
+      "inferred_type": "889"
+    },
+    {
+      "flight_id": "20241016_HA3_LAX_HNL",
+      "tail": "N780HA",
+      "inferred_type": "889"
+    }
+  ],
+  "matches": 192,
+  "match_share": 0.9504950495049505,
+  "actual_cost_usd": 3252170.593243781,
+  "optimal_cost_usd": 3248836.116325157,
+  "saving_usd_per_day": 3334.4769186237827,
+  "saving_pct": 0.0010253081205367851,
+  "saving_usd_per_year": 1217084.0752976807,
+  "differences": {
+    "717->A330": 8,
+    "717->A321neo": 2
+  },
+  "differences_all_inter_island": true
+}

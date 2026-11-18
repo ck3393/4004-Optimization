@@ -1,0 +1,11 @@
+out/*
+!out/*.json
+!out/whatifs/
+out/whatifs/*
+!out/whatifs/whatif_results.csv
+!out/montecarlo/
+out/montecarlo/*
+!out/montecarlo/mc_summary.json
+!out/montecarlo/mc_scenarios.csv
+!out/montecarlo/mc_cost_distribution.png
+!out/montecarlo/mc_spill_distribution.png
