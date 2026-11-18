@@ -1,6 +1,11 @@
 # Milestone 5 review package
 
-Open [index.html](index.html) in a browser for the scenario table and figures.
+Open [index.html](index.html) in a browser for the sensitivity charts,
+filterable scenario table and Monte Carlo figures. The three sensitivity
+charts are also available in [one PDF](Sensitivity-Charts.pdf).
+From the repository root, run `python review/plot_sensitivity.py` and then
+`python review/build_dashboard.py review` to regenerate the charts and page
+from the saved data. The plot script uses Matplotlib.
 The page runs offline. The [review PDF](Milestone-5-Review.pdf) fills the
 results in the supplied nine-page report. The source supplied for this review
 was a PDF, so its LaTeX project still needs the corresponding edits before a

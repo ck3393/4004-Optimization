@@ -33,6 +33,7 @@ td:nth-child(n+3),thead th:nth-child(n+3){text-align:right;font-variant-numeric:
 thead{background:#ecf2f5} tbody th{font-weight:550} tbody tr:last-child>*{border-bottom:0}
 .status{font-size:.77rem;font-weight:700}.ok{color:var(--teal)} .other{color:#954622}
 .charts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+.sensitivity{display:grid;gap:16px;margin:18px 0 24px}
 figure{margin:0} figure img{display:block;width:100%;height:auto}
 figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}
 footer{padding:18px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
@@ -63,6 +64,13 @@ footer a,main a{color:var(--teal);text-underline-offset:3px}
 <div class="finding"><span>Replace two 717s with A321neos</span><strong>@@renewal@@ saved</strong><span>Before acquisition or transition costs</span></div>
 <div class="finding"><span>Turnarounds extended by 15 min</span><strong>+4 per type</strong><span>First feasible equal-per-type increase</span></div>
 </div>
+<div class="sensitivity">
+<figure><img src="@@demand_image@@" alt="Operating cost stays flat as the demand multiplier rises. Spill cost and passengers above capacity increase sharply beyond 1.10."><figcaption>Demand sensitivity across five uniform multipliers.</figcaption></figure>
+<figure><img src="@@fleet_image@@" alt="Adding one A321neo saves 15,824 dollars per day. Removing a 717 or A321neo, or replacing four 717s, is infeasible."><figcaption>Daily cost effects of fleet size and renewal. Infeasible cases are marked separately.</figcaption></figure>
+<figure><img src="@@stress_image@@" alt="Spill value and hourly cost change total daily cost. With turnaround extended by 15 minutes, adding four aircraft per type is the first feasible equal increase tested."><figcaption>Spill value, hourly cost and turnaround stress.</figcaption></figure>
+</div>
+<p class="sub"><a href="Sensitivity-Charts.pdf">Download the sensitivity charts as a PDF</a></p>
+<h3>Scenario results table</h3>
 <div class="tabs" aria-label="Filter scenarios"><button type="button" data-filter="all" aria-pressed="true">All scenarios</button>@@tabs@@</div>
 <div class="table-wrap">
 <table>

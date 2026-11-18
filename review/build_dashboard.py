@@ -1,6 +1,7 @@
 """Build the offline Milestone 5 dashboard from a completed review run."""
 
 import argparse
+import base64
 import csv
 from html import escape
 import json
@@ -90,9 +91,14 @@ def build(folder):
     for field, value in fields.items():
         template = template.replace(f"@@{field}@@", value)
     # Embed the figures so the HTML can be previewed as a single file.
-    import base64
-
-    for key, name in (("cost_image", "mc_cost_distribution.png"), ("spill_image", "mc_spill_distribution.png")):
+    figures = {
+        "demand_image": "demand_sensitivity.png",
+        "fleet_image": "fleet_sensitivity.png",
+        "stress_image": "stress_sensitivity.png",
+        "cost_image": "mc_cost_distribution.png",
+        "spill_image": "mc_spill_distribution.png",
+    }
+    for key, name in figures.items():
         encoded = base64.b64encode((folder / "figures" / name).read_bytes()).decode("ascii")
         template = template.replace(f"@@{key}@@", f"data:image/png;base64,{encoded}")
     (folder / "index.html").write_text(template, encoding="utf-8")
