@@ -1,5 +1,24 @@
 # Milestone 5 review package
 
+| Figure | PNG | Vector PDF |
+| --- | --- | --- |
+| Sensitivity analysis | [View](three-figures/01-Sensitivity.png) | [Download](three-figures/01-Sensitivity.pdf) |
+| What-if scenarios | [View](three-figures/02-What-If.png) | [Download](three-figures/02-What-If.pdf) |
+| Monte Carlo simulation | [View](three-figures/03-Monte-Carlo.png) | [Download](three-figures/03-Monte-Carlo.pdf) |
+
+See [Figure-Captions.md](Figure-Captions.md) for English captions and
+interpretation. To redraw the three figures using the bundled solver results,
+run these commands from the repository root with Python 3.12.
+
+```bash
+python -m pip install matplotlib
+python review/plot_three_figures.py
+```
+
+The script writes three PNGs and three single-page PDFs to `review/three-figures/`.
+Plotting reads the committed CSV and JSON data and requires no Gurobi license.
+To generate fresh solver results and figures, follow the [project README](../README.md#milestone-5-analyses).
+
 Open [index.html](index.html) in a browser for the sensitivity charts,
 filterable scenario table and Monte Carlo figures. The three sensitivity
 charts are also available in [one PDF](Sensitivity-Charts.pdf).

@@ -23,8 +23,11 @@ For later runs, open the same folder and run `python run_model.py` again.
 
 ## Milestone 5 analyses
 
-Open [the review dashboard](review/index.html) for the rerun results and
-[the filled report](review/Milestone-5-Review.pdf).
+Open the three report figures in [PNG and vector PDF](review/three-figures/).
+The [interpretation and regeneration guide](review/README.md) describes their
+inputs and the commands for regenerating them. The saved tables are in
+the [review dashboard](review/index.html), and the written results are in the
+[filled report](review/Milestone-5-Review.pdf).
 
 From the project folder above, use Bash with the project Python environment
 active. Install Matplotlib and generate a solved baseline.
@@ -42,6 +45,8 @@ python analysis/flight_by_flight.py "$base" --out "$out"
 python analysis/baseline_metrics.py "$base" --out "$out"
 python analysis/run_whatifs.py "$base" --out "$out/whatifs"
 python analysis/monte_carlo.py "$base" --n 500 --cv 0.20 --seed 4004 --out "$out/montecarlo"
+python ../../review/plot_three_figures.py --whatifs "$out/whatifs/whatif_results.csv" \
+  --monte-carlo "$out/montecarlo" --out "$out/figures"
 ```
 
 The baseline and scenario solves use the compact formulation. The bundled
