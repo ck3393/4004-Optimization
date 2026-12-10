@@ -13,7 +13,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from common import read_csv
+from common import load_baseline, read_csv
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,8 +70,8 @@ def build_scenarios(aircraft, penalties, max_extra):
 
 
 def validate_baseline(summary, flights, penalties):
-    if summary["status"] != OPTIMAL or not summary.get("validation", {}).get("passed"):
-        raise ValueError("Use a completed optimal baseline with successful solution validation.")
+    if summary["status"] != OPTIMAL:
+        raise ValueError("Use an optimal baseline.")
     for source in ("on_time", "t100", "costs"):
         checksum = hashlib.sha256((ROOT / "data" / f"{source}.xlsx").read_bytes()).hexdigest()
         if checksum != summary["preparation"]["source_sha256"][source]:
@@ -145,12 +145,7 @@ def main():
         parser.error(f"Choose a new or empty output directory: {args.out}")
 
     baseline = json.loads((args.run_dir / "run_summary.json").read_text(encoding="utf-8"))
-    parameters = json.loads((args.run_dir / "effective_parameters.json").read_text(encoding="utf-8"))
-    aircraft = {
-        row["aircraft_type_BTS_code"]: row
-        for row in read_csv(args.run_dir / "effective_aircraft_parameters.csv")
-    }
-    flights = read_csv(args.run_dir / "assignments.csv")
+    flights, _, parameters, aircraft = load_baseline(args.run_dir)
     penalties = parameters["route_spill_penalty_estimates"]
     validate_baseline(baseline, flights, penalties)
     baseline_types = {row["flight_id"]: row["aircraft_type"] for row in flights}

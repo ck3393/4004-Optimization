@@ -1,10 +1,10 @@
 # Milestone 5 review package
 
-| Figure | PNG | Vector PDF |
-| --- | --- | --- |
-| Sensitivity analysis | [View](three-figures/01-Sensitivity.png) | [Download](three-figures/01-Sensitivity.pdf) |
-| What-if scenarios | [View](three-figures/02-What-If.png) | [Download](three-figures/02-What-If.pdf) |
-| Monte Carlo simulation | [View](three-figures/03-Monte-Carlo.png) | [Download](three-figures/03-Monte-Carlo.pdf) |
+| Final report figure | Page | PNG | Vector PDF |
+| --- | ---: | --- | --- |
+| Figure 1. Demand and cost sensitivity | 6 | [View](three-figures/01-Sensitivity.png) | [Download](three-figures/01-Sensitivity.pdf) |
+| Figure 2. Fleet and turnaround scenarios | 7 | [View](three-figures/02-What-If.png) | [Download](three-figures/02-What-If.pdf) |
+| Figure 3. Monte Carlo simulation | 8 | [View](three-figures/03-Monte-Carlo.png) | [Download](three-figures/03-Monte-Carlo.pdf) |
 
 See [Figure-Captions.md](Figure-Captions.md) for English captions and
 interpretation. To redraw the three figures using the bundled solver results,
@@ -19,16 +19,12 @@ The script writes three PNGs and three single-page PDFs to `review/three-figures
 Plotting reads the committed CSV and JSON data and requires no Gurobi license.
 To generate fresh solver results and figures, follow the [project README](../README.md#milestone-5-analyses).
 
-Open [index.html](index.html) in a browser for the sensitivity charts,
-filterable scenario table and Monte Carlo figures. The three sensitivity
-charts are also available in [one PDF](Sensitivity-Charts.pdf).
-From the repository root, run `python review/plot_sensitivity.py` and then
-`python review/build_dashboard.py review` to regenerate the charts and page
-from the saved data. The plot script uses Matplotlib.
-The page runs offline. The [review PDF](Milestone-5-Review.pdf) fills the
-results in the supplied nine-page report. The source supplied for this review
-was a PDF, so its LaTeX project still needs the corresponding edits before a
-submission is made from Overleaf.
+Open [index.html](index.html) in a browser for the final report figures and
+filterable scenario table. From the repository root, run
+`python review/build_dashboard.py review` after regenerating the figures to
+refresh the offline page. The [Milestone 5 draft](Milestone-5-Review.pdf)
+and [supplementary sensitivity charts](Sensitivity-Charts.pdf) are also
+available for reference.
 
 The project README has the commands for reproducing the analyses. This package
 includes the daily assignment, validation summaries, scenario CSV, simulation
@@ -53,7 +49,8 @@ and flight counts by aircraft type.
   differed on four flights, and its default solver tolerance produced three
   re-optimized objectives above fixed-plan costs. The included analysis uses
   the recorded assignment for comparison and solves with zero relative MIP
-  gap. The median is 2 changed flights, with a 95th percentile of about 15.
+  gap. The archived run changed a median of 2 flights, with a 95th percentile
+  of about 15. Re-solving can produce different assignments at the same cost.
 
 ## Report consistency checks
 

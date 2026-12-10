@@ -92,19 +92,17 @@ def build(folder):
         template = template.replace(f"@@{field}@@", value)
     # Embed the figures so the HTML can be previewed as a single file.
     figures = {
-        "demand_image": "demand_sensitivity.png",
-        "fleet_image": "fleet_sensitivity.png",
-        "stress_image": "stress_sensitivity.png",
-        "cost_image": "mc_cost_distribution.png",
-        "spill_image": "mc_spill_distribution.png",
+        "sensitivity_image": "01-Sensitivity.png",
+        "what_if_image": "02-What-If.png",
+        "monte_carlo_image": "03-Monte-Carlo.png",
     }
     for key, name in figures.items():
-        encoded = base64.b64encode((folder / "figures" / name).read_bytes()).decode("ascii")
+        encoded = base64.b64encode((folder / "three-figures" / name).read_bytes()).decode("ascii")
         template = template.replace(f"@@{key}@@", f"data:image/png;base64,{encoded}")
     (folder / "index.html").write_text(template, encoding="utf-8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("review_dir", type=Path, help="Folder containing data/ and figures/.")
+    parser.add_argument("review_dir", type=Path, help="Folder containing data/ and three-figures/.")
     build(parser.parse_args().review_dir)

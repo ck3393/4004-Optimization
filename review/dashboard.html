@@ -18,7 +18,7 @@ header p{max-width:650px;color:#d2e1e6}
 main{padding:29px 0 52px}
 section{margin-top:40px} h2{font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.035em;line-height:1.12;margin-bottom:10px}
 .sub{color:var(--muted);margin-bottom:16px}
-.metrics,.findings,.charts{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.metrics,.findings{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .metric,.finding,figure,.table-wrap{background:white;border:1px solid var(--line);border-radius:12px;padding:18px}
 .metric span,.finding span{display:block;font-size:.88rem;color:var(--muted)}
 .metric strong,.finding strong{display:block;font-size:clamp(1.35rem,3.2vw,2.1rem);letter-spacing:-.04em;line-height:1.15;margin:6px 0}
@@ -32,20 +32,19 @@ th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #e5ecef;font-siz
 td:nth-child(n+3),thead th:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
 thead{background:#ecf2f5} tbody th{font-weight:550} tbody tr:last-child>*{border-bottom:0}
 .status{font-size:.77rem;font-weight:700}.ok{color:var(--teal)} .other{color:#954622}
-.charts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
 .sensitivity{display:grid;gap:16px;margin:18px 0 24px}
 figure{margin:0} figure img{display:block;width:100%;height:auto}
 figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}
 footer{padding:18px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
 footer a,main a{color:var(--teal);text-underline-offset:3px}
-@media(max-width:710px){.metrics,.findings,.charts{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}}
-@media print{header{background:white;color:var(--ink);padding:12px 0}.course,header p,header nav a{color:var(--ink)}.tabs{display:none} .charts,.metrics{break-inside:avoid}}
+@media(max-width:710px){.metrics,.findings{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}}
+@media print{header{background:white;color:var(--ink);padding:12px 0}.course,header p,header nav a{color:var(--ink)}.tabs{display:none} figure,.metrics{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header>
 <div class="wrap">
-<nav aria-label="Review files"><span class="course">IEOR 4004 · Milestone 5</span><a href="Milestone-5-Review.pdf">Open report PDF</a></nav>
+<nav aria-label="Review files"><span class="course">IEOR 4004 · Milestone 5</span><a href="#report-figures">Final report figures</a></nav>
 <h1>Hawaiian Airlines fleet assignment</h1>
 <p>Results and sensitivity analysis for 204 domestic flights on October 16, 2024. Daily totals include operating costs and the estimated cost of demand that exceeds assigned seats.</p>
 </div>
@@ -64,12 +63,6 @@ footer a,main a{color:var(--teal);text-underline-offset:3px}
 <div class="finding"><span>Replace two 717s with A321neos</span><strong>@@renewal@@ saved</strong><span>Before acquisition or transition costs</span></div>
 <div class="finding"><span>Turnarounds extended by 15 min</span><strong>+4 per type</strong><span>First feasible equal-per-type increase</span></div>
 </div>
-<div class="sensitivity">
-<figure><img src="@@demand_image@@" alt="Operating cost stays flat as the demand multiplier rises. Spill cost and passengers above capacity increase sharply beyond 1.10."><figcaption>Demand sensitivity across five uniform multipliers.</figcaption></figure>
-<figure><img src="@@fleet_image@@" alt="Adding one A321neo saves 15,824 dollars per day. Removing a 717 or A321neo, or replacing four 717s, is infeasible."><figcaption>Daily cost effects of fleet size and renewal. Infeasible cases are marked separately.</figcaption></figure>
-<figure><img src="@@stress_image@@" alt="Spill value and hourly cost change total daily cost. With turnaround extended by 15 minutes, adding four aircraft per type is the first feasible equal increase tested."><figcaption>Spill value, hourly cost and turnaround stress.</figcaption></figure>
-</div>
-<p class="sub"><a href="Sensitivity-Charts.pdf">Download the sensitivity charts as a PDF</a></p>
 <h3>Scenario results table</h3>
 <div class="tabs" aria-label="Filter scenarios"><button type="button" data-filter="all" aria-pressed="true">All scenarios</button>@@tabs@@</div>
 <div class="table-wrap">
@@ -87,13 +80,17 @@ footer a,main a{color:var(--teal);text-underline-offset:3px}
 <div class="metric"><span>Mean savings from re-optimizing</span><strong>@@saving@@</strong><span>@@saving_pct@@ of fixed-plan cost</span></div>
 <div class="metric"><span>Typical assignment changes</span><strong>@@changed@@ flights</strong><span>Median versus the saved baseline assignment</span></div>
 </div>
-<div class="charts">
-<figure><img src="@@cost_image@@" width="1200" height="800" alt="The fixed and re-optimized cost distributions largely overlap, with most days above the deterministic baseline."><figcaption>Daily cost across simulated demand days.</figcaption></figure>
-<figure><img src="@@spill_image@@" width="1200" height="800" alt="Distribution of daily passenger demand exceeding assigned seats under the fixed plan."><figcaption>Passengers above assigned capacity under the fixed plan.</figcaption></figure>
+</section>
+<section aria-labelledby="report-figures">
+<h2 id="report-figures">Final report figures</h2>
+<div class="sensitivity">
+<figure><img src="@@sensitivity_image@@" alt="Cost and passenger spill across demand levels, with changes in spill value and hourly operating cost."><figcaption><a href="three-figures/01-Sensitivity.pdf">Figure 1. Demand and cost sensitivity (PDF)</a></figcaption></figure>
+<figure><img src="@@what_if_image@@" alt="Daily cost changes under fleet adjustments and schedule feasibility under longer turnarounds."><figcaption><a href="three-figures/02-What-If.pdf">Figure 2. Fleet and turnaround scenarios (PDF)</a></figcaption></figure>
+<figure><img src="@@monte_carlo_image@@" alt="Distributions of daily cost under fixed and re-optimized assignments, and of passenger spill under the fixed plan."><figcaption><a href="three-figures/03-Monte-Carlo.pdf">Figure 3. Monte Carlo simulation (PDF)</a></figcaption></figure>
 </div>
 </section>
 </main>
-<footer><div class="wrap"><a href="Milestone-5-Review.pdf">Report PDF</a> · <a href="data/mc_scenarios.csv">Monte Carlo data</a> · <a href="data/mc_summary.json">Monte Carlo summary</a></div></footer>
+<footer><div class="wrap"><a href="Milestone-5-Review.pdf">Milestone 5 draft</a> · <a href="Sensitivity-Charts.pdf">Supplementary sensitivity charts</a> · <a href="data/mc_scenarios.csv">Monte Carlo data</a> · <a href="data/mc_summary.json">Monte Carlo summary</a></div></footer>
 <script>
 const filters = document.querySelectorAll("[data-filter]");
 const rows = document.querySelectorAll("[data-section]");

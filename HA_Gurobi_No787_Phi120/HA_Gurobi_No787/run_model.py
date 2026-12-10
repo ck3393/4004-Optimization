@@ -341,6 +341,11 @@ def main(argv=None):
         data = prepare_inputs(workbook, parameters)
         data["formulation"] = a.formulation
         data["flights"].to_csv(output / "calculated_flight_parameters.csv", index=False)
+        eligible_aircraft = pd.DataFrame(
+            ((data["flights"].at[i, "flight_id"], k) for i, k in data["pairs"]),
+            columns=["flight_id", "aircraft_type"],
+        )
+        eligible_aircraft.to_csv(output / "eligible_aircraft.csv", index=False)
         data["aircraft"].to_csv(output / "effective_aircraft_parameters.csv")
         data["audit"].to_csv(output / "parameter_provenance.csv", index=False)
         data["balance"].to_csv(output / "airport_balance.csv", index=False)

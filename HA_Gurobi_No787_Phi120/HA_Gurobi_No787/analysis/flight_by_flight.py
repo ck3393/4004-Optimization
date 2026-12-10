@@ -7,11 +7,11 @@ import math
 from pathlib import Path
 import re
 
-from common import TYPE_NAME, flight_cost, load_baseline, seats_and_cost
+from common import TYPE_NAME, flight_cost, load_baseline, read_csv, seats_and_cost
 
 
-def eligible_types(model_path, flights):
-    """Read the eligible aircraft and cross-check indices against the CSV rows."""
+def legacy_eligible_types(model_path, flights):
+    """Recover eligibility in runs created before the eligibility CSV was exported."""
     model = model_path.read_text(encoding="utf-8")
     eligible = defaultdict(set)
     for index, aircraft_type in re.findall(r"x\[(\d+),(\d+)\]", model):
@@ -32,23 +32,40 @@ def eligible_types(model_path, flights):
             demand[index], float(flight["demand"]), rel_tol=0, abs_tol=1e-6
         ):
             raise ValueError(f"The model LP does not match assignments.csv at flight {index}.")
+    return {flight["flight_id"]: eligible[i] for i, flight in enumerate(flights)}
+
+
+def load_eligibility(run_dir, flights, flight_parameters):
+    path = run_dir / "eligible_aircraft.csv"
+    if not path.is_file():
+        if list(flight_parameters) != [flight["flight_id"] for flight in flights]:
+            raise ValueError("The legacy LP requires assignments in calculated flight order.")
+        return legacy_eligible_types(run_dir / "model.lp", flights)
+
+    eligible = defaultdict(set)
+    for row in read_csv(path):
+        eligible[row["flight_id"]].add(row["aircraft_type"])
+    if eligible.keys() != {flight["flight_id"] for flight in flights}:
+        raise ValueError("Eligibility and assignments cover different flight IDs.")
+    for flight in flights:
+        options = eligible[flight["flight_id"]]
+        if flight["aircraft_type"] not in options or options - TYPE_NAME.keys():
+            raise ValueError(f"Invalid eligibility for flight {flight['flight_id']}.")
     return eligible
 
 
 def compare(run_dir):
     flights, parameters, _, aircraft = load_baseline(run_dir)
-    if list(parameters) != [flight["flight_id"] for flight in flights]:
-        raise ValueError("The flight order in assignments.csv differs from the calculated flight parameters.")
     seats, hourly_costs = seats_and_cost(aircraft)
-    eligible = eligible_types(run_dir / "model.lp", flights)
+    eligible = load_eligibility(run_dir, flights, parameters)
 
     flights_by_type = Counter()
     balance = Counter()
     operating_cost = spill_cost = 0.0
-    for index, flight in enumerate(flights):
+    for flight in flights:
         costs = {
             code: flight_cost(flight, code, seats, hourly_costs)
-            for code in eligible[index]
+            for code in eligible[flight["flight_id"]]
         }
         chosen_type = min(costs, key=lambda code: (sum(costs[code][:2]), code))
         operating, spill, _ = costs[chosen_type]

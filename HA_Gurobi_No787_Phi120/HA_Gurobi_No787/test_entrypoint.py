@@ -32,6 +32,11 @@ class EntryPointTests(unittest.TestCase):
             rows=f[f.origin.eq("HNL") & f.dest.eq("LAX")]
             self.assertTrue(rows.fare_usd.eq(321.0).all())
             self.assertTrue(rows.fare_source.eq("SUPPLIED_DIRECTIONAL_MARKET_FARE").all())
+            eligible = pd.read_csv(output / "eligible_aircraft.csv")
+            self.assertEqual(set(eligible.flight_id), set(f.flight_id))
+            self.assertEqual(len(eligible), result["eligible_pairs"])
+            self.assertFalse(eligible.duplicated().any())
+            self.assertEqual(set(eligible.aircraft_type), {608, 696, 721})
             self.assertEqual(main(["--validate-only","--output",str(output)]),1)
 
     def test_parameter_overrides_preserve_unspecified_types(self):

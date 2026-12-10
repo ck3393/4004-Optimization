@@ -1,46 +1,36 @@
-# Milestone 5 figure captions and interpretation
+# Final report figure captions and interpretation
 
-## Section 5.1 · Uniform demand sensitivity
+## Figure 1 · Demand and cost sensitivity (Sections 5.1, 5.4 and 5.5)
 
-**Caption.** Daily modeled cost and passengers above assigned capacity across
-five uniform demand multipliers. Costs include operating costs and an estimated
-cost for passengers above capacity.
+**Caption.** Modeled daily cost and passenger spill under different demand
+levels, with separate tests of spill value and hourly operating cost.
 
 **Interpretation.** Passenger demand remains within assigned capacity at
 1.00× and 1.05×. Increasing demand from 1.20× to 1.30× raises daily cost by
 USD 232,410 and increases the estimated passengers above capacity from 820 to
 2,181. Operating cost remains nearly unchanged, so this cost increase comes
-from the estimated cost of insufficient seats.
+from the estimated cost of insufficient seats. A 10% increase in hourly
+operating cost raises daily total cost by USD 320,124. Halving the estimated
+loss per unserved passenger reduces modeled cost by USD 80,310.
 
-## Sections 5.2–5.3 · Fleet size and renewal
+## Figure 2 · Fleet and turnaround scenarios (Sections 5.2, 5.3 and 5.5)
 
-**Caption.** Change in daily modeled cost from adding or removing one aircraft
-or replacing Boeing 717s with A321neos. Negative values indicate savings.
-Infeasible cases have no cost estimate.
+**Caption.** Daily cost changes from adding, removing, or replacing aircraft
+(left), and feasibility under longer turnaround requirements (right).
 
 **Interpretation.** Adding one A321neo lowers daily modeled cost by USD 15,824,
 while adding one A330 leaves cost unchanged. Replacing two 717s with two
 A321neos yields USD 27,418 in daily modeled savings before acquisition or
-transition costs. The four-aircraft replacement is infeasible.
+transition costs. The four-aircraft replacement is infeasible. Five extra
+minutes per turnaround make the existing fleet schedule infeasible. At 15
+extra minutes, four additional aircraft of each type is the first feasible
+equal-increase case tested.
 
-## Sections 5.4–5.5 · Operating stress
+## Figure 3 · Monte Carlo simulation (Section 5.6)
 
-**Caption.** Daily cost changes from varying the spill penalty or hourly cost
-and schedule feasibility under longer turnaround requirements.
-
-**Interpretation.** A 10% increase in hourly operating cost raises daily total
-cost by USD 320,124. Halving the estimated loss per unserved passenger reduces
-modeled cost by USD 80,310 without reducing the number above capacity.
-Five extra minutes per turnaround make the existing fleet schedule infeasible.
-At 15 extra minutes, four additional aircraft of each type is the first
-feasible equal-increase case tested.
-
-## Section 5.6 · Demand uncertainty
-
-**Caption.** Simulated daily cost under a fixed assignment and re-optimization
-with realized demand known in advance, alongside the distribution of passengers
-above capacity under the fixed plan. Results use 500 directional-route demand
-draws with a 20% coefficient of variation.
+**Caption.** Daily costs under fixed and re-optimized assignments (left),
+and passengers above assigned capacity under the fixed plan (right) across
+500 simulated demand scenarios.
 
 **Interpretation.** The fixed plan averages USD 3.525M per day, 4.85% above
 the deterministic estimate. With advance knowledge of demand, re-optimization
